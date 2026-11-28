@@ -1,0 +1,11 @@
+Stained-Glass Kaleidoscope
+
+This extension turns the animator into a small stained-glass workshop, not just a line plotter. Draw functions can still return ordinary Path(Line(...)) values, so every existing example keeps working. On top of that, the language gains a Color(h, s, l) record and several new Shape constructors: Circle, Polygon, Quad (quadratic Bézier), Arc, and colored variants ColorLine, ColorCircle, ColorPolygon, ColorQuad, and ColorArc.
+
+Circles, polygons, and the colored pane shapes render as translucent glass that fills in once each path finishes, with a dark lead came around the edge. Lines, quads, and arcs stay as strokes, so they can act as leading or painted detail. Color may be a Color record or a single hue integer. The renderer tessellates curves into polylines, so the original Path record never gains extra fields.
+
+Because the mini-language has only integers, two helpers — sin1000(degrees) and cos1000(degrees) — return 1000 times the sine or cosine, and list.range(from, to) builds integer lists. Together they make rose windows, mandalas, and regular polygons practical to write by hand.
+
+The canvas has a chapel-dark background and a kaleidoscope control. Setting wedges above 1 repeats the drawing around the origin, mirroring every other copy, so a few panes become a full rose window. Playback still uses the shape and speed sliders; play, pause, and reset sit beside a wedges slider.
+
+A new starting example, rose_window, builds a colored cathedral window whose petal count follows the shape slider. The point is to make drawings that feel like glass and light, not only animated wireframes.
